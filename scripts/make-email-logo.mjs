@@ -1,5 +1,7 @@
 // The nav logo's hover animation as a looping GIF, for email signatures, where only images can move.
 // Geometry, dot path, eases and timings are copied from components/nav-mark.tsx; change them there first.
+// Email differs in two ways: the still start of the timeline is cut, and the closed eye rests flush left
+// under the "v" instead of in the middle, so the leftward swing of the mark becomes a spin in place.
 // Run with: node scripts/make-email-logo.mjs
 import { mkdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -72,15 +74,29 @@ const center = (b) => [(b.left + b.right) / 2, (b.top + b.bottom) / 2];
 const [ringX, ringY] = center(ringBox);
 const [dotX, dotY] = center(dotBox);
 
+// Where the "v" starts. The closed eye rests here, and it is the left edge of the GIF.
+const wordLeft = CLIP_LEFT + (LOGO_X + box(wordPath).left) * MARK_SCALE;
+
 // Sample both directions of the hover once, so the canvas can be fitted to everything that ever shows.
 const FPS = 100 / 3;
-const steps = Math.ceil(hover.duration() * FPS);
+const START = at(0.1458); // Nothing moves before this.
+const length = hover.duration() - START;
+const steps = Math.ceil(length * FPS);
 const states = Array.from({ length: steps + 1 }, (_, i) => {
-  hover.time((hover.duration() * i) / steps);
+  hover.time(START + (length * i) / steps);
   return { group: { ...group }, ring: { ...ring }, dot: { ...dot }, clip: { ...clip } };
 });
 
-const bounds = { left: CLIP_LEFT + LOGO_X * MARK_SCALE, right: 0, top: 0, bottom: 0 };
+// Start the slide at the far end of its leftward swing, moved out to the "v", and finish where the nav does.
+const xs = states.map((s) => s.group.x);
+const swing = Math.min(...xs);
+const turn = xs.indexOf(swing);
+const rest = wordLeft - ringBox.left;
+states.forEach((s, i) => {
+  s.group.x = i <= turn ? rest : rest + ((s.group.x - swing) * (GROUP_X - rest)) / (GROUP_X - swing);
+});
+
+const bounds = { left: wordLeft, right: 0, top: 0, bottom: 0 };
 for (const s of states) {
   const halfRing = ((ringBox.right - ringBox.left) / 2) * s.ring.scaleX;
   const halfDot = ((dotBox.right - dotBox.left) / 2) * s.dot.scaleX;
@@ -125,12 +141,13 @@ function frame(s) {
 const open = states.at(-1);
 const eye = states[0];
 const opening = states.slice(1, -1);
-const step = Math.round((hover.duration() * 1000) / steps / 10) * 10;
+const step = Math.round((length * 1000) / steps / 10) * 10;
 const sequence = [
-  [open, 4000],
+  [open, 1000],
   ...opening.toReversed().map((s) => [s, step]),
-  [eye, 800],
+  [eye, 600],
   ...opening.map((s) => [s, step]),
+  [open, 2500],
 ];
 
 mkdirSync(join(root, "public/email"), { recursive: true });
