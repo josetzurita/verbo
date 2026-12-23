@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Verbo email signatures</title>
+<style>
+body { font-family: Figtree, Arial, sans-serif; margin: 40px auto; max-width: 560px; padding: 0 16px; }
+section { margin: 32px 0; }
+.card { background: white; border: 1px solid #ddd; padding: 20px; }
+button { margin-top: 12px; padding: 8px 14px; font: inherit; cursor: pointer; }
+</style>
+</head>
+<body>
+<h1>Email signatures</h1>
+<p>Click Copy, then paste into Gmail &gt; Settings &gt; See all settings &gt; General &gt; Signature. Select it for new messages and replies, then Save.</p>
+<section>
+<h2>Juliana</h2>
+<div class="card" id="sig-juliana">
+<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+<tr>
+<td style="padding:0 16px 0 0;vertical-align:middle;"><img src="https://verbobrands.com/email/juliana.png" width="96" height="96" alt="Juliana" style="display:block;border:0;width:96px;height:96px;"></td>
+<td style="vertical-align:middle;font-family:Figtree,Arial,sans-serif;color:#39170d;font-size:13px;line-height:19px;">
+<span style="font-family:Figtree,Arial,sans-serif;color:#39170d;font-size:17px;line-height:22px;">Juliana</span><br>
+Founder &amp; Director<br>
+Verbo Brands<br>
+<a href="mailto:juliana@verbobrands.com" style="font-family:Figtree,Arial,sans-serif;color:#39170d;text-decoration:none;">juliana@verbobrands.com</a><br>
+<a href="tel:+573183460278" style="font-family:Figtree,Arial,sans-serif;color:#39170d;text-decoration:none;">+57 318 346 0278</a><br>
+<a href="https://verbobrands.com" style="font-family:Figtree,Arial,sans-serif;color:#39170d;text-decoration:none;">verbobrands.com</a>
+</td>
+</tr>
+</table>
+</div>
+<button type="button" data-copy="sig-juliana">Copy Juliana's signature</button>
+</section>
+<section>
+<h2>José</h2>
+<div class="card" id="sig-jose">
+<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+<tr>
+<td style="padding:0 16px 0 0;vertical-align:middle;"><img src="https://verbobrands.com/email/jose.png" width="96" height="96" alt="José" style="display:block;border:0;width:96px;height:96px;"></td>
+<td style="vertical-align:middle;font-family:Figtree,Arial,sans-serif;color:#39170d;font-size:13px;line-height:19px;">
+<span style="font-family:Figtree,Arial,sans-serif;color:#39170d;font-size:17px;line-height:22px;">José</span><br>
+Senior Web Designer<br>
+Verbo Brands<br>
+<a href="mailto:jose@verbobrands.com" style="font-family:Figtree,Arial,sans-serif;color:#39170d;text-decoration:none;">jose@verbobrands.com</a><br>
+<a href="tel:+573183460278" style="font-family:Figtree,Arial,sans-serif;color:#39170d;text-decoration:none;">+57 318 346 0278</a><br>
+<a href="https://verbobrands.com" style="font-family:Figtree,Arial,sans-serif;color:#39170d;text-decoration:none;">verbobrands.com</a>
+</td>
+</tr>
+</table>
+</div>
+<button type="button" data-copy="sig-jose">Copy José's signature</button>
+</section>
+<script>
+document.querySelectorAll("[data-copy]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const node = document.getElementById(button.dataset.copy);
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    const selection = getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    const done = document.execCommand("copy");
+    selection.removeAllRanges();
+    button.textContent = done ? "Copied" : "Copy failed - select the signature and copy it by hand";
+  });
+});
+</script>
+</body>
+</html>

@@ -13,6 +13,8 @@
 # Fixed file names, so a replaced image can show up to a day late; revalidated in the background.
 /about/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/email/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /belief/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /case/*
