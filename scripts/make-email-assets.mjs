@@ -14,10 +14,6 @@ const people = {
 };
 
 const SIGNATURE = 192; // Shown at 96px.
-const circle = Buffer.from(
-  `<svg width="${SIGNATURE}" height="${SIGNATURE}"><circle cx="${SIGNATURE / 2}" cy="${SIGNATURE / 2}" r="${SIGNATURE / 2}"/></svg>`,
-);
-
 mkdirSync(join(root, "public/email"), { recursive: true });
 mkdirSync(join(root, "docs/email"), { recursive: true });
 
@@ -25,7 +21,6 @@ for (const [name, crop] of Object.entries(people)) {
   const face = () => sharp(join(root, `public/about/${name}.webp`)).extract(crop);
   await face()
     .resize(SIGNATURE)
-    .composite([{ input: circle, blend: "dest-in" }])
     .png()
     .toFile(join(root, `public/email/${name}.png`));
   await face().resize(1000).jpeg({ quality: 90 }).toFile(join(root, `docs/email/${name}-profile.jpg`));
