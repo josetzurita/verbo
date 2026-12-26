@@ -40,7 +40,7 @@ export const heroSlogan = ["Strategy", "Brand & Growth"] as const;
 
 // From the owner.
 export const heroLead =
-  "Somos una consultora boutique especializada en estrategia de marca. Construimos marcas a partir de un profundo entendimiento de los negocios y las personas.";
+  "Somos una agencia de branding estratégico y consultora boutique en Bogotá. Construimos marcas a partir de un profundo entendimiento de los negocios y las personas.";
 
 // ES: review (the file's statement is split to fit the live line breaks)
 export const belief: Widen<typeof beliefEn> = {
@@ -107,7 +107,7 @@ export const legalLinks: Widen<typeof legalLinksEn> = [
 const serviceLabels: Record<SpanishOnlySlug, string> = {
   "branding-estrategico": "Branding estratégico",
   "branding-colombia": "Branding en Colombia",
-  "branding-bogota": "Branding en Bogotá",
+  "branding-bogota": "Consultora de marca en Bogotá",
   "identidad-visual": "Diseño de marca",
   naming: "Naming",
   "branding-inmobiliario": "Branding inmobiliario",

@@ -266,19 +266,19 @@ const pages: Record<SpanishOnlySlug, Omit<ServicePageContent, "slug">> = {
   },
 
   "branding-bogota": {
-    title: "Branding en Bogotá: consultora boutique de marca",
+    title: "Consultora de marca y branding en Bogotá",
     description:
-      "Consultora boutique de branding en Bogotá. Un equipo pequeño que trabaja con pocas marcas a la vez, desde la estrategia hasta la identidad y el sitio web.",
+      "Consultoría de marca en Bogotá con un equipo pequeño que trabaja con pocas marcas a la vez, desde la estrategia hasta la identidad y el sitio web.",
     h1: "Branding en Bogotá",
-    serviceType: "Branding",
+    serviceType: "Consultoría de marca",
     areaServed: { type: "City", name: "Bogotá" },
     intro: [
-      "Somos un equipo pequeño con sede en Bogotá. Aceptamos pocas marcas a la vez para que quienes piensan la estrategia sigan presentes hasta la última pieza.",
+      "Somos una consultora de marca con sede en Bogotá. Aceptamos pocas marcas a la vez para que quienes piensan la estrategia sigan presentes hasta la última pieza.",
     ],
     about: {
       title: "Una consultora pequeña, por decisión",
       paragraphs: [
-        "En Bogotá puedes contratar desde un diseñador independiente hasta una agencia grande de publicidad. Verbo está en un punto distinto: hacemos estrategia y diseño de marca, con dirección creativa, diseño gráfico y diseño web en el mismo equipo.",
+        "En Bogotá puedes contratar desde un diseñador independiente hasta una agencia grande de publicidad. Verbo está en un punto distinto: hacemos consultoría de marca y también la diseñamos, con dirección creativa, diseño gráfico y diseño web en el mismo equipo.",
         "Hablas con las personas que hacen el trabajo. Eso acorta las vueltas y ayuda a que lo que se acordó al inicio llegue completo al resultado.",
       ],
       listTitle: "Trabajamos bien con",
@@ -290,9 +290,13 @@ const pages: Record<SpanishOnlySlug, Omit<ServicePageContent, "slug">> = {
       ],
     },
     services: {
-      title: "En qué te podemos ayudar",
-      slugs: ["strategic-north", "naming-and-identity", "website-design", "strategic-accompaniment"],
+      title: "Servicios de consultoría de marca",
+      slugs: ["research-and-benchmark", "strategic-north", "brand-architecture", "naming-and-identity", "website-design", "strategic-accompaniment"],
       notes: {
+        "research-and-benchmark":
+          "Para tomar decisiones con información: qué valoran tus clientes, qué dice tu competencia y dónde hay espacio para ti.",
+        "brand-architecture":
+          "Para empresas con varias marcas, productos o proyectos que necesitan entenderse como un conjunto.",
         "strategic-north":
           "Para cuando el negocio está claro en la cabeza de sus fundadores, pero cada persona del equipo lo cuenta a su manera.",
         "naming-and-identity":
@@ -326,7 +330,12 @@ const pages: Record<SpanishOnlySlug, Omit<ServicePageContent, "slug">> = {
         {
           question: "¿Verbo es una agencia o una consultora?",
           answer:
-            "Nos definimos como consultora porque empezamos por el negocio y la estrategia. También diseñamos: identidad, brand book y sitio web salen del mismo equipo.",
+            "Nos definimos como consultora porque empezamos por el negocio y la estrategia. También hacemos el trabajo de una agencia de branding: identidad, brand book y sitio web salen del mismo equipo.",
+        },
+        {
+          question: "¿Qué incluye una consultoría de marca?",
+          answer:
+            "Empieza por entender el negocio, a sus clientes y a su competencia. Con eso definimos qué lugar debe ocupar la marca y cómo habla. Después, según lo que necesites, seguimos con la arquitectura, el nombre, la identidad o el sitio web.",
         },
         {
           question: "¿Con quién voy a trabajar?",

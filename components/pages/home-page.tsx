@@ -22,7 +22,7 @@ const meta = {
     // Title and description only show in the browser tab and in search results, not on the page.
     title: "Agencia de branding estratégico en Bogotá",
     description:
-      "Agencia y consultora boutique de branding estratégico en Bogotá. Investigación, estrategia, naming, identidad y sitios web para marcas que duran.",
+      "Agencia de branding estratégico y consultora boutique en Bogotá. Investigación, estrategia, naming, identidad y sitios web para marcas que duran.",
   },
 } as const;
 
