@@ -3,10 +3,13 @@
 import type { CaseImage } from "@/lib/case-study";
 import { localePath, type Locale } from "@/lib/i18n";
 import type { ServicePageContent } from "@/lib/service-pages";
+import { hasServiceDetail, serviceDetailPath } from "@/lib/service-details";
 import { cn } from "@/lib/utils";
 import { CasePhoto } from "./case-photo";
-import { useContent } from "./locale-provider";
+import type { TrailAimX, TrailAimY } from "./cursor-trail";
+import { useContent, useLocalePath } from "./locale-provider";
 import { TransitionLink } from "./transition-link";
+import { UnderlineLink } from "./underline-link";
 
 // Shared by every service page. Each page keeps its own hero and middle; these parts stay the same.
 
@@ -22,21 +25,35 @@ export const focus =
 /** A project shown on a service page, with its photo resolved from Sanity. */
 export type ServiceProject = { slug: string; name: string; body: string; photo: CaseImage };
 
-export function ServiceCta({ className }: { className?: string }) {
+/** The home's underlined link, cursor trail included. Aim the trail at the open side of the page. */
+export function ServiceCta({ className, trailX = "left", trailY = "top" }: { className?: string; trailX?: TrailAimX; trailY?: TrailAimY }) {
   const { close } = useContent();
   return (
-    <a
+    <UnderlineLink
       href={close.whatsappHref}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={cn(
-        "inline-flex self-start justify-self-start whitespace-nowrap border border-foreground bg-background px-6 py-3 text-[0.6875rem] font-normal uppercase tracking-[0.12em] transition-[transform,background-color,color] duration-[var(--duration-fast)] ease-[var(--ease-out-expo)] hover:bg-foreground hover:text-background active:scale-[0.98]",
-        focus,
-        className,
-      )}
+      external
+      entrance="mount"
+      delay={0.4}
+      trailX={trailX}
+      trailY={trailY}
+      trailInset={trailX === "left" ? 24 : 0}
+      className={cn("self-start justify-self-start", className)}
     >
       {close.cta}
-    </a>
+    </UnderlineLink>
+  );
+}
+
+/** A service name that opens its own page. */
+export function ServiceName({ service }: { service: { slug: string; name: string } }) {
+  const localePath = useLocalePath();
+  if (!hasServiceDetail(service.slug)) {
+    return <>{service.name}</>;
+  }
+  return (
+    <TransitionLink href={localePath(serviceDetailPath(service.slug))} data-coordinate-mark="" className={cn("transition-opacity duration-200 hover:opacity-60", focus)}>
+      {service.name}
+    </TransitionLink>
   );
 }
 

@@ -1,7 +1,8 @@
 import { close } from "../../lib/home-content";
-import { localePath } from "../../lib/i18n";
+import { localePath, type Locale } from "../../lib/i18n";
 import { getCaseStudies } from "../../lib/projects";
 import { servicePages } from "../../lib/service-pages";
+import { hasServiceDetail, serviceDetailPath } from "../../lib/service-details";
 import { getServices } from "../../lib/services";
 import { canonicalUrl, SITE_DESCRIPTION_ES } from "../../lib/seo";
 import { projectConfig } from "../../project.config";
@@ -19,6 +20,10 @@ export async function GET() {
   ]);
   const { site } = projectConfig;
   const es = (path: string) => canonicalUrl(projectConfig, localePath("es", path));
+  const serviceName = (service: { slug: string; name: string }, locale: Locale) =>
+    hasServiceDetail(service.slug)
+      ? `[${service.name}](${canonicalUrl(projectConfig, localePath(locale, serviceDetailPath(service.slug)))})`
+      : service.name;
   const lines = [
     `# ${site.name}`,
     "",
@@ -26,7 +31,7 @@ export async function GET() {
     "",
     "## Services",
     "",
-    ...services.map((service) => `- ${service.name}: ${service.description}`),
+    ...services.map((service) => `- ${serviceName(service, "en")}: ${service.description}`),
     "",
     "## Case studies",
     "",
@@ -47,7 +52,7 @@ export async function GET() {
     "",
     "### Servicios",
     "",
-    ...servicesEs.map((service) => `- ${service.name}: ${service.description}`),
+    ...servicesEs.map((service) => `- ${serviceName(service, "es")}: ${service.description}`),
     "",
     "### Casos de estudio",
     "",

@@ -113,7 +113,7 @@ export function HeroIntro() {
             <h1
               ref={titleRef}
               aria-label={ui.heroTitleLabel}
-              className="text-[12.2vw] font-light leading-[0.96] tracking-[-0.04em] md:text-[clamp(1.7rem,6.66vw,7.184rem)]"
+              className="text-[12.2vw] max-md:[:lang(es)_&]:text-[10vw] font-light leading-[0.96] tracking-[-0.04em] md:text-[clamp(1.7rem,6.66vw,7.184rem)]"
             >
               <span className="block whitespace-nowrap">
                 {firstLine.map((word, index) => (
@@ -144,7 +144,7 @@ export function HeroIntro() {
               entrance="mount"
               delay={0.38}
               ruleClassName="translate-y-3"
-              className="bottom-[calc(1.25rem+0.29em)] ml-16 align-baseline max-md:absolute! max-md:bottom-0 max-md:left-0 max-md:ml-0 max-md:text-[20px] max-[360px]:text-[17px]!"
+              className="bottom-[calc(1.25rem+0.29em)] ml-16 align-baseline max-md:absolute! max-md:bottom-0 max-md:left-0 max-md:ml-0 max-md:text-[20px] max-[370px]:text-[17px]!"
             >
               {discoveryLabel}
             </UnderlineLink>

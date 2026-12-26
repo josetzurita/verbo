@@ -72,8 +72,16 @@ Stack: Next.js 15 App Router, React 19, Tailwind v4, GSAP + ScrollTrigger (+ Cus
   - Diseño de marca, `service-identity-view.tsx`: Lukatto assembles piece by piece on a sticky wall.
   - Naming, `service-naming-view.tsx`: each name full screen in its brand color, one hundred dots that become one name.
   - Inmobiliario, `service-real-estate-view.tsx`: project photos that open to full width, a building that rises with the steps.
+- The hero button (`ServiceCta`) is an `UnderlineLink` with the cursor trail. Aim it (`trailX`, `trailY`) at the open side of the page.
 - Client brand colors are the `--brand-*` tokens in `app/tokens.css`. Use them only to show that client's work.
 - A section the header passes over sets `data-nav-surface="paper"` or `"dark"`; the last one under the header wins (`home-nav.tsx`).
+
+### Every service (`/services/<slug>/` and `/es/services/<slug>/`)
+
+- One page per service, opened from the "Our expertise" cards on the home. Slugs are the Sanity service slugs, listed in `SERVICE_DETAIL_SLUGS` (`lib/service-details.ts`), which also holds the page copy in both languages. Name, description and deliverables come from Sanity. A service missing from that list keeps its card, without a link.
+- `components/pages/service-detail-page.tsx` -> `components/service-detail-view.tsx`, one template. What changes per service: the copy and the photos. The hero (`components/service-hero-title.tsx`) sets the name across the screen, and the 404's image trail (`components/image-trail.ts`, shared) follows the cursor over it.
+- Galleries mix projects that are not tagged with the service, so their titles must not claim the project used it.
+- The brand book page shows captures (`public/services/manual/`) of the public Altos de Guayacanes manual and links to it (`MANUAL_HREF`). That site refuses to load in a frame.
 
 ### Shared pieces
 

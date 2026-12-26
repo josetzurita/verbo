@@ -4,6 +4,7 @@ import { Source_Serif_4 } from "next/font/google";
 import { useEffect, useRef, useState } from "react";
 import { cursorTrailAim, cursorTrailControl, cursorTrailCount, cursorTrailSet, cursorTrailSpacing, isCursorTrailTarget, mountCursorTrail } from "./cursor-trail";
 import { gsap, registerGsap } from "./gsap";
+import { useContent } from "./locale-provider";
 import { FINE_POINTER_QUERY } from "./motion-policy";
 import { reducedMotionQuery } from "./reduced-motion";
 
@@ -34,8 +35,8 @@ function projectCursorTarget(target: EventTarget | null) {
   return target instanceof Element ? target.closest(PROJECT_SELECTOR) : null;
 }
 
-function projectCursorLabel(target: Element) {
-  return target.getAttribute("data-coordinate-label") || "view";
+function projectCursorLabel(target: Element, fallback: string) {
+  return target.getAttribute("data-coordinate-label") || fallback;
 }
 
 function projectSquareScale() {
@@ -45,6 +46,7 @@ function projectSquareScale() {
 }
 
 function CoordinateCursorActive() {
+  const viewText = useContent().viewLabel.toLowerCase();
   const horizontalRef = useRef<HTMLDivElement>(null);
   const horizontalBarRef = useRef<HTMLDivElement>(null);
   const verticalRef = useRef<HTMLDivElement>(null);
@@ -362,7 +364,7 @@ function CoordinateCursorActive() {
       const mark = isMarkTarget(event.target);
       setMode(
         project ? "project" : mark ? "mark" : "idle",
-        project ? projectCursorLabel(project) : null,
+        project ? projectCursorLabel(project, viewText) : null,
         project,
       );
       place(event.clientX, event.clientY);
@@ -395,7 +397,7 @@ function CoordinateCursorActive() {
       projectOpacityTween?.kill();
       gsap.killTweensOf(parts);
     };
-  }, []);
+  }, [viewText]);
 
   const layer = "pointer-events-none invisible fixed";
 
@@ -427,7 +429,7 @@ function CoordinateCursorActive() {
         aria-hidden="true"
         className={`${layer} top-0 left-0 z-[81] flex size-[8rem] items-center justify-center px-3 text-center text-2xl font-light leading-tight tracking-[-0.03em] text-[var(--background)] opacity-0`}
       >
-        <span ref={projectTextRef}>view</span>
+        <span ref={projectTextRef}>{viewText}</span>
         <span ref={projectIconRef} className="cursor-whatsapp" style={{ display: "none" }} />
       </div>
       <div

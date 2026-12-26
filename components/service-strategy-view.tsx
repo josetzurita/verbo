@@ -11,7 +11,7 @@ import { CaseMotion } from "./case-motion";
 import { CasePhoto } from "./case-photo";
 import { CloseSection } from "./close-section";
 import { gsap, registerGsap, useGSAP } from "./gsap";
-import { body, focus, gutter, sectionTitle, ServiceCta, ServiceQuestions, ServiceRelated } from "./service-parts";
+import { body, focus, gutter, sectionTitle, ServiceCta, ServiceName, ServiceQuestions, ServiceRelated } from "./service-parts";
 import { TransitionLink } from "./transition-link";
 
 type Strategy = NonNullable<ServicePageContent["strategy"]>;
@@ -82,7 +82,7 @@ export function ServiceStrategyView({
                     {paragraph}
                   </p>
                 ))}
-                <ServiceCta />
+                <ServiceCta trailX="right" />
               </header>
 
               {/* Phones: the diagram sticks to the top and the steps pass below it. Desktop: it fills the right half. */}
@@ -298,7 +298,7 @@ function Services({ title, services, notes }: { title: string; services: readonl
               }}
               className="service-moment border-t border-foreground/25 py-6 md:py-9"
             >
-              <h3 className="text-[clamp(2.25rem,4.3vw,6.5rem)] font-light leading-[0.98] tracking-[-0.055em]">{service.name}</h3>
+              <h3 className="text-[clamp(2.25rem,4.3vw,6.5rem)] font-light leading-[0.98] tracking-[-0.055em]"><ServiceName service={service} /></h3>
               <p className={cn(body, "mt-4 max-w-[46ch]")}>{notes[service.slug] ?? service.description}</p>
               <p className="mt-3 text-[clamp(0.875rem,0.9vw,1.25rem)] font-normal leading-relaxed">
                 {service.deliverables.map((item) => item.name).join(" / ")}

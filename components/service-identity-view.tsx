@@ -17,6 +17,7 @@ import {
   label,
   sectionTitle,
   ServiceCta,
+  ServiceName,
   ServicePhoto,
   ServiceQuestions,
   ServiceRelated,
@@ -68,7 +69,7 @@ export function ServiceIdentityView({
                       {paragraph}
                     </p>
                   ))}
-                  <ServiceCta />
+                  <ServiceCta trailY="bottom" />
                 </div>
               </div>
               {hero ? (
@@ -105,7 +106,7 @@ export function ServiceIdentityView({
                     data-case-reveal=""
                     className="grid gap-4 border-t border-foreground/25 py-7 md:grid-cols-12 md:items-baseline md:gap-5 md:py-10"
                   >
-                    <h3 className="text-[clamp(2.25rem,4vw,6rem)] font-light leading-[0.98] tracking-[-0.055em] md:col-span-7">{service.name}</h3>
+                    <h3 className="text-[clamp(2.25rem,4vw,6rem)] font-light leading-[0.98] tracking-[-0.055em] md:col-span-7"><ServiceName service={service} /></h3>
                     <div className="md:col-span-5">
                       <p className={cn(body, "max-w-[46ch]")}>{page.services.notes[service.slug] ?? service.description}</p>
                       <p className="mt-3 text-[clamp(0.875rem,0.9vw,1.25rem)] font-normal leading-relaxed">

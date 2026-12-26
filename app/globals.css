@@ -108,6 +108,13 @@ html.intro-skip .intro-loader {
   letter-spacing: -0.04em;
 }
 
+/* Keeps the longest Spanish word ("Acompañamiento") inside the card on phones. */
+@media (max-width: 767px) {
+  .services-card-title {
+    font-size: clamp(1.75rem, 9.6vw, 2.75rem);
+  }
+}
+
 .services-card-lead,
 .services-card-muted {
   display: block;
@@ -875,5 +882,64 @@ html.intro-skip .intro-loader {
 
   .estate-uses > li:nth-child(-n + 2) {
     grid-column: span 3;
+  }
+}
+
+/* Every service (components/service-detail-view.tsx) */
+.service-open {
+  min-height: 100svh;
+}
+
+.service-hero-title {
+  font-size: min(var(--title-size-small), 5.5rem);
+  line-height: 0.92;
+}
+
+.service-stack-card {
+  padding: clamp(1.5rem, 3vw, 3.5rem);
+}
+
+.service-row {
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.service-row-item {
+  width: 78vw;
+}
+
+.service-next-name {
+  transition: transform 0.5s var(--ease-out-expo);
+}
+
+@media (min-width: 768px) {
+  .service-hero-title {
+    font-size: min(var(--title-size), 29svh);
+    line-height: 1.02;
+  }
+
+  .service-stack-item {
+    height: 58dvh;
+  }
+
+  .service-row-item {
+    width: 36vw;
+  }
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .service-stack-item {
+    position: sticky;
+    top: calc(20dvh + var(--stack) * 1.5rem);
+  }
+
+  .service-row {
+    overflow: hidden;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .service-next:hover .service-next-name {
+    transform: translateX(0.3em);
   }
 }

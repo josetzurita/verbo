@@ -17,6 +17,7 @@ import {
   label,
   sectionTitle,
   ServiceCta,
+  ServiceName,
   ServicePhoto,
   ServiceQuestions,
   ServiceRelated,
@@ -188,7 +189,7 @@ export function ServiceRealEstateView({
               <ul className="md:col-span-6 md:col-start-7">
                 {services.map((service) => (
                   <li key={service.slug} data-case-reveal="" className="border-t border-foreground/25 py-6 md:py-8">
-                    <h3 className={statement}>{service.name}</h3>
+                    <h3 className={statement}><ServiceName service={service} /></h3>
                     <p className={cn(body, "mt-4 max-w-[52ch] text-copy")}>{page.services.notes[service.slug] ?? service.description}</p>
                   </li>
                 ))}

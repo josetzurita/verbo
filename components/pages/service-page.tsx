@@ -17,7 +17,7 @@ import { projectConfig } from "@/project.config";
 // Service pages exist only in Spanish. Their copy lives in lib/service-pages.ts.
 const LOCALE = "es";
 
-function findPhoto(studies: readonly CaseStudy[], ref: PhotoRef | undefined): CaseImage | undefined {
+export function findPhoto(studies: readonly CaseStudy[], ref: PhotoRef | undefined): CaseImage | undefined {
   const [slug, slot] = ref?.split(":") ?? [];
   const study = studies.find((item) => item.slug === slug);
   if (!study || !slot) {

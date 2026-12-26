@@ -10,7 +10,7 @@ import { CaseMotion } from "./case-motion";
 import { CasePhoto } from "./case-photo";
 import { CloseSection } from "./close-section";
 import { gsap, registerGsap, useGSAP } from "./gsap";
-import { body, focus, gutter, sectionTitle, ServiceCta, ServiceQuestions, ServiceRelated } from "./service-parts";
+import { body, focus, gutter, sectionTitle, ServiceCta, ServiceName, ServiceQuestions, ServiceRelated } from "./service-parts";
 import { TransitionLink } from "./transition-link";
 
 type Situation = { title: string; body: string; caseSlug: string; photo: CaseImage };
@@ -221,7 +221,7 @@ export function ServiceColombiaView({
                       style={{ background: panel.field, zIndex: index + 1 }}
                     >
                       <h3 className="max-w-[16ch] text-balance text-[clamp(3rem,8.6vw,15rem)] font-light leading-[0.9] tracking-[-0.06em] md:pt-[3.5rem]">
-                        {service.name}
+                        <ServiceName service={service} />
                       </h3>
                       <div className="grid gap-8 md:grid-cols-12 md:items-end md:gap-5">
                         <p className="max-w-[34ch] text-[clamp(1.25rem,1.7vw,2rem)] font-light leading-[1.2] tracking-[-0.035em] md:col-span-4">

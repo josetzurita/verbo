@@ -354,6 +354,9 @@ export function WorkStage({ cases, services }: { cases: readonly WorkCase[]; ser
           cardActive = nextActive;
         };
 
+        // Handoff progress at which each service card lands.
+        const serviceCardStart = (index: number) => 0.28 + (index * 0.55) / Math.max(1, serviceCards.length - 1);
+
         const renderHandoff = (progress: number, active: boolean, immediate = false) => {
           const view = window.innerHeight;
           const lift = gsap.utils.clamp(0, 1, progress / 0.35);
@@ -380,10 +383,8 @@ export function WorkStage({ cases, services }: { cases: readonly WorkCase[]; ser
             gsap.set(titleRow, { x: -overflow * pan });
           }
           let nextActive = -1;
-          const cardGap = 0.55 / Math.max(1, serviceCards.length - 1);
           serviceCards.forEach((_, index) => {
-            const start = 0.28 + index * cardGap;
-            if (progress >= start) {
+            if (progress >= serviceCardStart(index)) {
               nextActive = index;
             }
           });
@@ -530,10 +531,24 @@ export function WorkStage({ cases, services }: { cases: readonly WorkCase[]; ser
           hit.addEventListener("focus", onFocus);
           return () => hit.removeEventListener("focus", onFocus);
         });
+        const serviceLinks = gsap.utils.toArray<HTMLElement>(".services-handoff-stage .services-card-link", root);
+        for (const link of serviceLinks) {
+          const index = serviceCards.findIndex((card) => card.contains(link));
+          const onFocus = () => {
+            if (!link.matches(":focus-visible")) {
+              return;
+            }
+            const { lastOffset, handoff } = measure();
+            const options: SmoothScrollToOptions = { duration: FOCUS_DURATION };
+            scrollToRef.current(trigger.start + lastOffset + handoff * (serviceCardStart(index) + 0.02), options);
+          };
+          link.addEventListener("focus", onFocus);
+          focusCleanups.push(() => link.removeEventListener("focus", onFocus));
+        }
 
         // The reading list stays for screen readers but leaves the tab order,
-        // so keyboard users do not meet each project twice.
-        const readingLinks = gsap.utils.toArray<HTMLElement>(".work-reading a", root);
+        // so keyboard users do not meet each project or service twice.
+        const readingLinks = gsap.utils.toArray<HTMLElement>(".work-reading a, .services-handoff-reading a", root);
         for (const link of readingLinks) {
           link.tabIndex = -1;
         }

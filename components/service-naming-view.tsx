@@ -16,6 +16,7 @@ import {
   label,
   sectionTitle,
   ServiceCta,
+  ServiceName,
   ServicePhoto,
   ServiceQuestions,
   ServiceRelated,
@@ -102,7 +103,7 @@ export function ServiceNamingView({
                       {paragraph}
                     </p>
                   ))}
-                  <ServiceCta />
+                  <ServiceCta trailY="bottom" />
                 </div>
               </div>
               <h1 className="-ml-[0.06em] overflow-hidden pb-[0.18em] text-[29vw] font-light leading-[0.86] tracking-[-0.07em]">
@@ -206,7 +207,7 @@ export function ServiceNamingView({
               <ul className="mt-12 grid gap-10 md:mt-20 md:grid-cols-4 md:gap-10">
                 {services.map((service) => (
                   <li key={service.slug} data-case-reveal="" className="border-t border-foreground pt-5">
-                    <h3 className={itemTitle}>{service.name}</h3>
+                    <h3 className={itemTitle}><ServiceName service={service} /></h3>
                     <p className={cn(body, "mt-4 text-copy")}>{page.services.notes[service.slug] ?? service.description}</p>
                   </li>
                 ))}

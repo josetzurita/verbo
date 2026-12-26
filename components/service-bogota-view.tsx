@@ -17,6 +17,7 @@ import {
   label,
   sectionTitle,
   ServiceCta,
+  ServiceName,
   ServicePhoto,
   ServiceQuestions,
   ServiceRelated,
@@ -77,7 +78,7 @@ export function ServiceBogotaView({
                       {paragraph}
                     </p>
                   ))}
-                  <ServiceCta className="md:col-span-3 md:col-start-10 md:justify-self-end md:self-end" />
+                  <ServiceCta trailY="bottom" className="md:col-span-3 md:col-start-10 md:justify-self-end md:self-end" />
                 </div>
               </div>
               <ul className="team-row flex gap-2 overflow-x-auto px-5 md:gap-0 md:overflow-hidden md:px-0">
@@ -171,7 +172,7 @@ export function ServiceBogotaView({
               <ul className="mt-12 grid gap-12 md:mt-24 md:grid-cols-2 md:gap-x-10 md:gap-y-20">
                 {services.map((service) => (
                   <li key={service.slug}>
-                    <h3 className="text-[clamp(2rem,3.4vw,5rem)] font-light leading-[0.98] tracking-[-0.055em]">{service.name}</h3>
+                    <h3 className="text-[clamp(2rem,3.4vw,5rem)] font-light leading-[0.98] tracking-[-0.055em]"><ServiceName service={service} /></h3>
                     <p className={cn(body, "mt-4 max-w-[44ch]")}>{page.services.notes[service.slug] ?? service.description}</p>
                   </li>
                 ))}

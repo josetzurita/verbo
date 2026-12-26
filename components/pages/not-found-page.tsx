@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { NotFoundFoundation, type NotFoundProject } from "@/components/not-found-foundation";
+import type { TrailImage } from "@/components/image-trail";
+import { NotFoundFoundation } from "@/components/not-found-foundation";
 import imageLoader from "@/lib/image-loader";
 import type { Locale } from "@/lib/i18n";
 import { getCaseStudies, getWorkCases } from "@/lib/projects";
@@ -25,7 +26,7 @@ export function notFoundMetadata(locale: Locale): Metadata {
 const MAX_IMAGES = 40;
 
 // Every image object in a case study ({ src, focus? }), whichever field it sits in.
-function collectImages(value: unknown, into: NotFoundProject[]) {
+function collectImages(value: unknown, into: TrailImage[]) {
   if (Array.isArray(value)) {
     for (const item of value) collectImages(item, into);
     return;
@@ -43,7 +44,7 @@ function collectImages(value: unknown, into: NotFoundProject[]) {
 
 export async function NotFoundPage({ locale }: { locale: Locale }) {
   const [cases, studies] = await Promise.all([getWorkCases(locale), getCaseStudies(locale)]);
-  const images: NotFoundProject[] = cases.map((project) => ({ src: project.image, focus: project.focus }));
+  const images: TrailImage[] = cases.map((project) => ({ src: project.image, focus: project.focus }));
   collectImages(studies, images);
 
   const seen = new Set<string>();
