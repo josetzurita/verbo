@@ -21,6 +21,22 @@ export function stripLocale(pathname: string): string {
   return pathname.startsWith("/es/") ? pathname.slice(3) : pathname;
 }
 
+/** Service pages that exist only in Spanish (lib/service-pages.ts). Their English counterpart is the homepage. */
+export const SPANISH_ONLY_SLUGS = [
+  "branding-estrategico",
+  "branding-colombia",
+  "branding-bogota",
+  "identidad-visual",
+  "naming",
+  "branding-inmobiliario",
+] as const;
+export type SpanishOnlySlug = (typeof SPANISH_ONLY_SLUGS)[number];
+
+export function isSpanishOnlyPath(pathname: string): boolean {
+  const slug = stripLocale(pathname.split(/[?#]/)[0] ?? "/").replace(/^\/|\/$/g, "");
+  return (SPANISH_ONLY_SLUGS as readonly string[]).includes(slug);
+}
+
 /**
  * Site path for a language. Absolute URLs, mailto:, tel: and bare "#hash" links pass through untouched;
  * "/#about" keeps its hash and becomes "/es/#about".
@@ -36,8 +52,9 @@ export function localePath(locale: Locale, href: string): string {
   return `${prefixed}${rest}`;
 }
 
-/** The same page in the other language, keeping query and hash. */
+/** The same page in the other language, keeping query and hash. A Spanish-only page answers with the homepage. */
 export function alternatePath(locale: Locale, href: string): string {
+  if (locale === "es" && isSpanishOnlyPath(href)) return "/";
   return localePath(locale === "en" ? "es" : "en", href);
 }
 

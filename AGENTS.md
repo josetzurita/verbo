@@ -59,6 +59,22 @@ Stack: Next.js 15 App Router, React 19, Tailwind v4, GSAP + ScrollTrigger (+ Cus
 - Data comes from Sanity (`lib/projects.ts`). `lib/case-study.ts` is the fallback while the dataset is empty. The content rules are in `docs/case-study-template.md`.
 - `/work` is a filterable index (`app/work/page.tsx` -> `components/work-index.tsx`). Service and deliverable chips filter client-side and mirror `?service=&deliverable=`.
 
+### Service pages (`/es/<slug>/`, Spanish only)
+
+- `/es/branding-estrategico/`, `/es/branding-colombia/`, `/es/branding-bogota/`, `/es/identidad-visual/`, `/es/naming/`, `/es/branding-inmobiliario/`. Each one targets a single search. Route `app/(es)/es/[slug]/page.tsx` -> `components/pages/service-page.tsx`. Copy: `lib/service-pages.ts`.
+- They have no English version. The slugs live in `SPANISH_ONLY_SLUGS` (`lib/i18n.ts`), which drives the ENG switch (goes to `/`), the language gate, the sitemap and the footer row (`serviceLinks`). Add a page there and TypeScript asks for its copy and label.
+- Colombia and Bogotá must not share paragraphs or questions (Google treats near-copies as doorway pages). Do not add prices, timelines or results the team has not confirmed.
+- `components/case-card.tsx` is the project card on `/work`.
+- Every page has its own layout, so they never read as one template. `components/pages/service-page.tsx` picks it; `components/service-parts.tsx` holds what they share (type styles, WhatsApp button, questions, related links). Photos are `PhotoRef`s (`"autip:hero"`) resolved from Sanity there.
+  - Estratégico, `service-strategy-view.tsx`: three circles that fill as the text scrolls, before/after lines from `shift.pairs` in Sanity, Verbo's eye following the services.
+  - Colombia, `service-colombia-view.tsx`: floating project photos, situations with a sliding photo, stacked color panels, rings.
+  - Bogotá, `service-bogota-view.tsx`: the team portraits (`about.team`) on paper, large projects, an amber panel, a thread of steps.
+  - Diseño de marca, `service-identity-view.tsx`: Lukatto assembles piece by piece on a sticky wall.
+  - Naming, `service-naming-view.tsx`: each name full screen in its brand color, one hundred dots that become one name.
+  - Inmobiliario, `service-real-estate-view.tsx`: project photos that open to full width, a building that rises with the steps.
+- Client brand colors are the `--brand-*` tokens in `app/tokens.css`. Use them only to show that client's work.
+- A section the header passes over sets `data-nav-surface="paper"` or `"dark"`; the last one under the header wins (`home-nav.tsx`).
+
 ### Shared pieces
 
 | Concern | File |
@@ -78,7 +94,7 @@ Stack: Next.js 15 App Router, React 19, Tailwind v4, GSAP + ScrollTrigger (+ Cus
 
 ### Languages (EN / ES)
 
-- English lives at `/`, Spanish at `/es/…` (same slugs). Two root layouts, `app/(en)` and `app/(es)`, give each page its own `<html lang>`. Page bodies are shared in `components/pages/*` and take a `locale`; route files are thin. `app/global-not-found.tsx` is the English 404; the Spanish one is `app/(es)/es/404`, which `scripts/prune-export.mjs` moves to `out/es/404.html`.
+- English lives at `/`, Spanish at `/es/…` (same slugs, except the Spanish-only service pages). Two root layouts, `app/(en)` and `app/(es)`, give each page its own `<html lang>`. Page bodies are shared in `components/pages/*` and take a `locale`; route files are thin. `app/global-not-found.tsx` is the English 404; the Spanish one is `app/(es)/es/404`, which `scripts/prune-export.mjs` moves to `out/es/404.html`.
 - Copy: `lib/home-content.ts` (English) and `lib/home-content-es.ts` (Spanish, with the `ui` strings), read through `getContent(locale)` in `lib/content.ts`. Client components use `useContent()`, `useLocale()` and `useLocalePath()` from `components/locale-provider.tsx`. Never hardcode visible text or an internal href in a component.
 - Legal text: `lib/legal-content.ts` and `lib/legal-content-es.ts`, via `lib/legal.ts`.
 - Sanity: project, service and deliverable documents have an `es` object (text only, images are shared; lists such as cards, captions and places match by position). `lib/projects.ts` and `lib/services.ts` overlay `es` onto the English record and fall back to English per field. Import: `npx sanity exec scripts/import-es.ts --with-user-token` in the Studio (`-- --dry` first). Source JSON: Studio `scripts/content/es/*.json` and `lib/es/services.json`.

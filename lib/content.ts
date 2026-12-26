@@ -13,6 +13,7 @@ export type Content = {
   about: typeof es.about;
   close: typeof es.close;
   legalLinks: typeof es.legalLinks;
+  serviceLinks: typeof es.serviceLinks;
   notFound: typeof es.notFound;
   ui: en.Ui;
 };
@@ -27,6 +28,7 @@ const english: Content = {
   about: en.about as unknown as Content["about"],
   close: en.close as unknown as Content["close"],
   legalLinks: en.legalLinks as unknown as Content["legalLinks"],
+  serviceLinks: en.serviceLinks,
   notFound: en.notFound as unknown as Content["notFound"],
   ui: en.ui,
 };
@@ -41,6 +43,7 @@ const spanish: Content = {
   about: es.about,
   close: es.close,
   legalLinks: es.legalLinks,
+  serviceLinks: es.serviceLinks,
   notFound: es.notFound,
   ui: es.ui,
 };

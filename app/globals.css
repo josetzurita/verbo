@@ -644,3 +644,236 @@ html.intro-skip .intro-loader {
   --radius-sm: var(--radius-lg);
   --radius-md: var(--radius-lg);
 }
+
+/* Service page: Branding en Colombia (components/service-colombia-view.tsx) */
+.service-float {
+  left: calc(var(--float-x) * 0.92);
+  top: calc(var(--float-y) * 0.82);
+  width: calc(var(--float-w) * 2.2);
+}
+
+.service-moment-frame {
+  top: 14dvh;
+  height: 72dvh;
+}
+
+.service-panel-photo {
+  aspect-ratio: 4 / 3;
+}
+
+.service-ring {
+  width: min(100%, 24rem);
+}
+
+.service-ring + .service-ring {
+  margin-top: -2.5rem;
+}
+
+@media (min-width: 768px) {
+  .service-float {
+    left: var(--float-x);
+    top: var(--float-y);
+    width: var(--float-w);
+  }
+
+  .service-moment {
+    transition: opacity 0.35s ease;
+  }
+
+  .service-moment:not([data-active]) {
+    opacity: 0.45;
+  }
+
+  .service-panel {
+    min-height: 100dvh;
+  }
+
+  /* The panel rests alone on screen for a moment before the next one covers it. */
+  .service-panel:not(:last-child) {
+    margin-bottom: 32dvh;
+  }
+
+  .service-panel-photo {
+    max-height: 52dvh;
+    width: 100%;
+  }
+
+  .service-ring {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .service-ring + .service-ring {
+    margin-top: 0;
+    margin-left: -2.5%;
+  }
+}
+
+/* Service page: Branding estratégico (components/service-strategy-view.tsx) */
+.strategy-diagram {
+  height: 46svh;
+  padding-block: 1rem;
+}
+
+.strategy-step {
+  min-height: 54svh;
+}
+
+.strategy-label {
+  font-weight: 300;
+  letter-spacing: -0.04em;
+}
+
+.strategy-fill {
+  transition: opacity 0.4s ease;
+}
+
+.strategy-core {
+  transform-origin: 500px 500px;
+  transition: transform 0.6s var(--ease-out-expo);
+}
+
+.strategy-pupil {
+  transition: transform 0.7s var(--ease-out-expo);
+}
+
+@media (min-width: 768px) {
+  .strategy-diagram {
+    height: 100svh;
+    padding-block: 5.25rem 3rem;
+  }
+
+  .strategy-step {
+    min-height: 78svh;
+    transition: opacity 0.35s ease;
+  }
+
+  .strategy-step:not([data-active]) {
+    opacity: 0.35;
+  }
+
+  .strategy-step:last-child {
+    min-height: 100svh;
+  }
+
+  .strategy-eye {
+    top: 22dvh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strategy-fill,
+  .strategy-core,
+  .strategy-pupil,
+  .strategy-step {
+    transition: none;
+  }
+}
+
+/* Service page: Naming (components/service-naming-view.tsx) */
+.service-name {
+  min-height: 100svh;
+}
+
+@media (min-width: 768px) {
+  .service-name-photo {
+    max-height: 44svh;
+    width: 100%;
+  }
+}
+
+/* Service page: Diseño de marca (components/service-identity-view.tsx) */
+.assembly-frame {
+  aspect-ratio: 16 / 9;
+}
+
+.assembly-piece:not(.col-span-2) .assembly-frame {
+  aspect-ratio: 1;
+}
+
+/* The logo is never cropped: its own color fills whatever the frame leaves around it. */
+.assembly-piece:nth-child(1) .assembly-frame {
+  background: var(--brand-lukatto);
+}
+
+.assembly-piece:nth-child(1) img {
+  object-fit: contain;
+}
+
+@media (min-width: 768px) {
+  .assembly-stage {
+    height: 100svh;
+  }
+
+  .assembly-wall {
+    grid-template-columns: 3fr 3fr 1.1fr 3.4fr;
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+  }
+
+  .assembly-piece .assembly-frame,
+  .assembly-piece:not(.col-span-2) .assembly-frame {
+    aspect-ratio: auto;
+    height: 100%;
+  }
+
+  .assembly-piece:nth-child(1) { grid-area: 1 / 1 / 2 / 3; }
+  .assembly-piece:nth-child(2) { grid-area: 1 / 3 / 4 / 4; }
+  .assembly-piece:nth-child(3) { grid-area: 1 / 4 / 2 / 5; }
+  .assembly-piece:nth-child(4) { grid-area: 2 / 1 / 4 / 3; }
+  .assembly-piece:nth-child(5) { grid-area: 2 / 4 / 3 / 5; }
+  .assembly-piece:nth-child(6) { grid-area: 3 / 4 / 4 / 5; }
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .assembly {
+    height: 300svh;
+  }
+
+  .assembly-stage {
+    position: sticky;
+    top: 0;
+  }
+}
+
+/* Service page: Branding en Bogotá (components/service-bogota-view.tsx) */
+.team-row {
+  scrollbar-width: none;
+}
+
+.team-portrait {
+  aspect-ratio: 3 / 4;
+}
+
+/* Laptops: taller portraits, so the row fills the first screen. */
+@media (min-width: 1200px) and (max-height: 1100px) {
+  .team-portrait {
+    aspect-ratio: 3 / 5;
+  }
+}
+
+.service-amber {
+  background: var(--trail-amber);
+}
+
+/* Service page: Branding inmobiliario (components/service-real-estate-view.tsx) */
+.estate-shade {
+  background: linear-gradient(to top, var(--background) 4%, transparent 62%);
+}
+
+.estate-use {
+  aspect-ratio: 4 / 3;
+}
+
+@media (min-width: 768px) {
+  .estate-uses {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .estate-uses > li {
+    grid-column: span 2;
+  }
+
+  .estate-uses > li:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+}

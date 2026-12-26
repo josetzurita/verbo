@@ -13,6 +13,18 @@
   --trail-blue: #2d83ea;
   --trail-yellow: #fefd04;
   --about-card-plain: white;
+
+  /* Client brand colors, sampled from their own pieces. Only for showing that client's work. */
+  --brand-lukatto: #3f021b;
+  --brand-lukatto-ink: #e4b292;
+  --brand-lukatto-orange: #e6560d;
+  --brand-lukatto-mango: #fcb113;
+  --brand-lukatto-lime: #d9cd0a;
+  --brand-lukatto-leaf: #445111;
+  --brand-autip: #ff5c03;
+  --brand-autip-ink: #132229;
+  --brand-lienzo: #236d4f;
+  --brand-albora: linear-gradient(165deg, #b9c1da 0%, #eaeae3 48%, #f3a88c 100%);
   /* Body copy is the foreground at this strength (text-copy), so headings lead. Change it here only. */
   --copy-mix: 70%;
 

@@ -32,6 +32,8 @@ export function createMetadata(
     ogImage?: string;
     ogImageAlt?: string;
     noIndex?: boolean;
+    /** The page exists in this language only: no hreflang pair and no alternate Open Graph locale. */
+    only?: Locale;
   } = {},
   locale: Locale = "en",
 ): Metadata {
@@ -62,7 +64,7 @@ export function createMetadata(
       ? undefined
       : {
           canonical: url,
-          languages: {
+          languages: page.only ? undefined : {
             [LOCALE_TAGS.en.hreflang]: canonicalUrl(config, localePath("en", path)),
             [LOCALE_TAGS.es.hreflang]: canonicalUrl(config, localePath("es", path)),
             "x-default": canonicalUrl(config, localePath("en", path)),
@@ -72,7 +74,7 @@ export function createMetadata(
     openGraph: {
       type: "website",
       locale: LOCALE_TAGS[locale].og,
-      alternateLocale: [LOCALE_TAGS[otherLocale].og],
+      ...(page.only ? {} : { alternateLocale: [LOCALE_TAGS[otherLocale].og] }),
       url,
       siteName: config.site.name,
       title,
@@ -183,6 +185,45 @@ export function jsonLdWebPage(
   };
 }
 
+// A service page: what is offered, by whom (the Organization in the root layout) and where.
+export function jsonLdService(
+  config: ProjectConfig,
+  page: {
+    name: string;
+    description: string;
+    path: string;
+    serviceType: string;
+    areaServed: { type: "City" | "Country"; name: string };
+  },
+  locale: Locale = "en",
+) {
+  const url = canonicalUrl(config, localePath(locale, page.path));
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": `${url}#service`,
+        name: page.name,
+        serviceType: page.serviceType,
+        description: page.description,
+        url,
+        mainEntityOfPage: url,
+        provider: { "@id": organizationId(config) },
+        areaServed: { "@type": page.areaServed.type, name: page.areaServed.name },
+      },
+      jsonLdBreadcrumbs(
+        config,
+        [
+          { name: config.site.name, path: "/" },
+          { name: page.name, path: page.path },
+        ],
+        locale,
+      ),
+    ],
+  };
+}
+
 export function jsonLdCaseStudy(
   config: ProjectConfig,
   study: { name: string; slug: string; summary: string; image: string; practices: readonly string[]; updatedAt?: string },
@@ -222,12 +263,15 @@ export function jsonLdCaseStudy(
 }
 
 // Pages without a real modified date leave lastmod out instead of stamping the build time.
-// Every page is listed once per language, each entry pointing at its twin.
+// Every page is listed once per language, each entry pointing at its twin. `only` marks a page without one.
 export function createSitemap(
   config: ProjectConfig,
-  entries: ReadonlyArray<{ path: string; lastModified?: string }>,
-): Array<{ url: string; lastModified?: string; alternates: { languages: Record<string, string> } }> {
-  return entries.flatMap(({ path, lastModified }) => {
+  entries: ReadonlyArray<{ path: string; lastModified?: string; only?: Locale }>,
+): Array<{ url: string; lastModified?: string; alternates?: { languages: Record<string, string> } }> {
+  return entries.flatMap(({ path, lastModified, only }) => {
+    if (only) {
+      return [{ url: canonicalUrl(config, localePath(only, path)), ...(lastModified ? { lastModified } : {}) }];
+    }
     const languages = {
       en: canonicalUrl(config, localePath("en", path)),
       es: canonicalUrl(config, localePath("es", path)),

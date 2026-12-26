@@ -267,6 +267,12 @@ export function HomeNav({ cases }: { cases: readonly WorkCase[] }) {
             header.dataset.surface = "paper";
             return;
           }
+          // Service pages mark their own sections. Panels stack, so the last one under the header is on top.
+          const marked = Array.from(document.querySelectorAll<HTMLElement>("[data-nav-surface]"));
+          if (marked.filter(coversHeader).at(-1)?.dataset.navSurface === "paper") {
+            header.dataset.surface = "paper";
+            return;
+          }
           if ((workActive() || closeOn()) && work?.dataset.returning !== "true") {
             header.dataset.surface = "paper";
             return;

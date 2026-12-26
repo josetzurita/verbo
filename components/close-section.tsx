@@ -75,7 +75,7 @@ function frameSize(aspect: (typeof FRAMES)[number]["aspect"]) {
 const SLOW_RATE = 0.32;
 
 export function CloseSection() {
-  const { close, legalLinks, ui } = useContent();
+  const { close, legalLinks, serviceLinks, ui } = useContent();
   const localePath = useLocalePath();
   const rootRef = useRef<HTMLElement>(null);
 
@@ -420,6 +420,19 @@ export function CloseSection() {
             ))}
           </div>
         </div>
+        {serviceLinks.length > 0 ? (
+          <nav aria-label={ui.servicesNav} className="pointer-events-none relative z-30 px-5 pt-3 md:px-12">
+            <ul className="flex flex-wrap items-center justify-center gap-x-5 text-[12px] font-light leading-none tracking-[-0.03em] md:gap-x-6">
+              {serviceLinks.map((link) => (
+                <li key={link.href}>
+                  <a href={localePath(link.href)} className="pointer-events-auto block whitespace-nowrap py-2 hover:opacity-70">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ) : null}
         <div className="pointer-events-none relative z-30 flex items-center justify-between gap-6 px-5 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-[12px] font-light leading-none tracking-[-0.03em] md:px-12">
           <p className="whitespace-nowrap">{close.studio}</p>
           <nav aria-label={ui.legalNav} className="pointer-events-auto flex items-center gap-4 md:gap-6">

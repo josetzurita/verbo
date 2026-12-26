@@ -1,6 +1,7 @@
 import { close } from "../../lib/home-content";
 import { localePath } from "../../lib/i18n";
 import { getCaseStudies } from "../../lib/projects";
+import { servicePages } from "../../lib/service-pages";
 import { getServices } from "../../lib/services";
 import { canonicalUrl, SITE_DESCRIPTION_ES } from "../../lib/seo";
 import { projectConfig } from "../../project.config";
@@ -56,6 +57,7 @@ export async function GET() {
     "",
     `- [Inicio](${es("/")})`,
     `- [Trabajo](${es("/work")}): todos los proyectos, filtrables por servicio`,
+    ...servicePages.map((page) => `- [${page.h1}](${es(`/${page.slug}`)}): ${page.description}`),
     "",
   ];
   return new Response(lines.join("\n"), {

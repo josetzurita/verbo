@@ -7,6 +7,7 @@ import type {
   notFound as notFoundEn,
   Ui,
 } from "./home-content";
+import { SPANISH_ONLY_SLUGS, type SpanishOnlySlug } from "./i18n";
 
 // Spanish twin of home-content.ts. Source: Verbo_traducciones_completas.md.
 // "ES: review" marks copy the file does not cover (its English differs from the live site); written from the live English.
@@ -104,6 +105,21 @@ export const legalLinks: Widen<typeof legalLinksEn> = [
   { label: "Términos", href: "/terms/" },
 ];
 
+// Footer row and "related" links for the Spanish-only service pages (lib/service-pages.ts).
+const serviceLabels: Record<SpanishOnlySlug, string> = {
+  "branding-estrategico": "Branding estratégico",
+  "branding-colombia": "Branding en Colombia",
+  "branding-bogota": "Branding en Bogotá",
+  "identidad-visual": "Diseño de marca",
+  naming: "Naming",
+  "branding-inmobiliario": "Branding inmobiliario",
+};
+
+export const serviceLinks: readonly { label: string; href: string }[] = SPANISH_ONLY_SLUGS.map((slug) => ({
+  label: serviceLabels[slug],
+  href: `/${slug}/`,
+}));
+
 export const notFound: Widen<typeof notFoundEn> = {
   code: "404",
   title: "¡Ups! Esta página no existe.",
@@ -119,6 +135,7 @@ export const ui: Ui = {
   homeLabel: "Verbo, inicio",
   primaryNav: "Principal",
   legalNav: "Legal",
+  servicesNav: "Servicios",
   cookiesLink: "Cookies",
   closeLabel: "Cerrar",
   menuOpen: "Abrir menú",

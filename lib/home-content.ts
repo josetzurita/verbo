@@ -144,6 +144,9 @@ export const legalLinks = [
   { label: "Terms", href: "/terms/" },
 ] as const;
 
+// Service pages exist only in Spanish, so the English footer has no row for them.
+export const serviceLinks: readonly { label: string; href: string }[] = [];
+
 export const notFound = {
   code: "404",
   title: "Oops! This page doesn't exist.",
@@ -266,6 +269,7 @@ export type Ui = {
   homeLabel: string;
   primaryNav: string;
   legalNav: string;
+  servicesNav: string;
   cookiesLink: string;
   closeLabel: string;
   menuOpen: string;
@@ -311,6 +315,7 @@ export const ui: Ui = {
   homeLabel: "Verbo, home",
   primaryNav: "Primary",
   legalNav: "Legal",
+  servicesNav: "Services",
   cookiesLink: "Cookies",
   closeLabel: "Close",
   menuOpen: "Open menu",

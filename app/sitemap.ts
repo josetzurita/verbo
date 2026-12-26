@@ -1,3 +1,4 @@
+import { SPANISH_ONLY_SLUGS } from "../lib/i18n";
 import { getCaseStudies } from "../lib/projects";
 import { createSitemap } from "../lib/seo";
 import { projectConfig } from "../project.config";
@@ -14,6 +15,7 @@ export default async function sitemap() {
   return createSitemap(projectConfig, [
     { path: "/", lastModified: latest },
     { path: "/work", lastModified: latest },
+    ...SPANISH_ONLY_SLUGS.map((slug) => ({ path: `/${slug}`, only: "es" as const })),
     { path: "/privacy" },
     { path: "/terms" },
     ...studies.map((study) => ({ path: `/work/${study.slug}`, lastModified: study.updatedAt })),
