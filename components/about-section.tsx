@@ -6,6 +6,7 @@ import { useContent } from "./locale-provider";
 import { gsap, registerGsap, ScrollTrigger, useGSAP } from "./gsap";
 import { ResponsiveImage } from "./responsive-image";
 import { UnderlineLink } from "./underline-link";
+import { useWhatsappHref } from "./whatsapp";
 
 const COPY_BLOCKS = aboutEn.lead.length + 1;
 
@@ -145,6 +146,7 @@ function AboutWords({ text }: { text: string }) {
 
 export function AboutSection() {
   const { about, ui } = useContent();
+  const teamHref = useWhatsappHref("team");
   const rootRef = useRef<HTMLElement>(null);
   const readyCount = useRef(0);
   const [copyReady, setCopyReady] = useState(false);
@@ -317,7 +319,7 @@ export function AboutSection() {
                 onReady={markCopyReady}
               />
               <UnderlineLink
-                href={about.ctaHref}
+                href={teamHref}
                 external
                 trailX="right"
                 trailY="top"

@@ -71,7 +71,6 @@ export const about: Widen<typeof aboutEn> = {
   aside:
     "Lo que nos distingue no son las herramientas que usamos, sino cómo pensamos: partimos de una comprensión genuina de las personas y los negocios, conectamos estrategia con creatividad y medimos el éxito en crecimiento, no en likes.",
   cta: "Conoce al equipo",
-  ctaHref: "https://wa.me/573183460278?text=Hola%20Verbo%2C%20%C2%A1quiero%20conocer%20a%20su%20equipo!",
   team: [
     { name: "Juliana", role: "Fundadora y Directora", photo: "/about/juliana.webp", tone: "var(--trail-yellow)" },
     { name: "Tatiana", role: "Diseñadora senior", photo: "/about/tatiana.webp", tone: "var(--foreground)" },
@@ -91,7 +90,6 @@ export const close: Widen<typeof closeEn> = {
   cta: "Hablemos",
   email: "juliana@verbobrands.com",
   emailHref: "mailto:juliana@verbobrands.com",
-  whatsappHref: "https://wa.me/573183460278?text=Hola%20Verbo%2C%20me%20gustar%C3%ADa%20hablar%20sobre%20mi%20marca.",
   whatsappLabel: "Escríbele a Verbo por WhatsApp",
   phone: "+57 318 346 0278",
   studio: "Verbo Brands",
@@ -171,6 +169,11 @@ export const ui: Ui = {
     reject: "Rechazar",
     accept: "Aceptar",
     current: (granted) => `Elección actual: ${granted ? "aceptadas" : "rechazadas"}.`,
+  },
+  whatsapp: {
+    from: (page) => `Hola Verbo, les escribo desde su página web${page ? ` (${page})` : ""}.`,
+    talk: "Me gustaría hablar sobre mi marca.",
+    team: "¡Quiero conocer a su equipo!",
   },
   error: {
     label: "Error",

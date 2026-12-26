@@ -10,6 +10,7 @@ import type { TrailAimX, TrailAimY } from "./cursor-trail";
 import { useContent, useLocalePath } from "./locale-provider";
 import { TransitionLink } from "./transition-link";
 import { UnderlineLink } from "./underline-link";
+import { useWhatsappHref } from "./whatsapp";
 
 // Shared by every service page. Each page keeps its own hero and middle; these parts stay the same.
 
@@ -28,9 +29,10 @@ export type ServiceProject = { slug: string; name: string; body: string; photo: 
 /** The home's underlined link, cursor trail included. Aim the trail at the open side of the page. */
 export function ServiceCta({ className, trailX = "left", trailY = "top" }: { className?: string; trailX?: TrailAimX; trailY?: TrailAimY }) {
   const { close } = useContent();
+  const whatsappHref = useWhatsappHref();
   return (
     <UnderlineLink
-      href={close.whatsappHref}
+      href={whatsappHref}
       external
       entrance="mount"
       delay={0.4}

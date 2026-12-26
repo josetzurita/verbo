@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties } from "react";
-import { CONSENT_OPEN_EVENT, gaId } from "@/lib/analytics";
+import { CONSENT_OPEN_EVENT, gaId, trackWhatsappClick } from "@/lib/analytics";
 import { verboWordLetters } from "@/lib/brand-paths";
 import { gsap, registerGsap, useGSAP } from "./gsap";
 import { useContent, useLocalePath } from "./locale-provider";
 import { ResponsiveImage } from "./responsive-image";
+import { useWhatsappHref } from "./whatsapp";
 
 const FRAMES = [
   { src: "/close/frames/01-apollo-square.webp", aspect: "square", face: "var(--background)", ink: "var(--foreground)", edge: "var(--trail-amber)" },
@@ -76,6 +77,7 @@ const SLOW_RATE = 0.32;
 
 export function CloseSection() {
   const { close, legalLinks, serviceLinks, ui } = useContent();
+  const whatsappHref = useWhatsappHref();
   const localePath = useLocalePath();
   const rootRef = useRef<HTMLElement>(null);
 
@@ -238,7 +240,10 @@ export function CloseSection() {
         const mouse = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
         for (const node of mouse ? nodes : []) {
           const enter = () => focusPlate(node);
-          const open = () => window.open(close.whatsappHref, "_blank", "noopener,noreferrer");
+          const open = () => {
+            trackWhatsappClick();
+            window.open(whatsappHref, "_blank", "noopener,noreferrer");
+          };
           const leave = (event: PointerEvent) => {
             const next = event.relatedTarget;
             if (next instanceof Element && next.closest("[data-close-float]") === node) {
@@ -343,7 +348,7 @@ export function CloseSection() {
           </div>
           <div className="relative z-10 flex flex-wrap items-center justify-center gap-3">
             <a
-              href={close.whatsappHref}
+              href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
               className="pointer-events-auto relative z-10 inline-flex whitespace-nowrap border border-foreground px-6 py-3 text-[0.6875rem] font-normal uppercase tracking-[0.12em] transition-[transform,background-color,color] duration-[var(--duration-fast)] ease-[var(--ease-out-expo)] hover:bg-foreground hover:text-background focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground active:scale-[0.98]"
@@ -374,7 +379,7 @@ export function CloseSection() {
                   >
                     {"ink" in item ? (
                       <a
-                        href={close.whatsappHref}
+                        href={whatsappHref}
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={close.whatsappLabel}

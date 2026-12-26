@@ -111,7 +111,6 @@ export const about = {
   aside:
     "What sets us apart isn't the tools we use, but how we think: we start with a genuine understanding of people and businesses, connect strategy with creativity, and measure success in growth, not likes.",
   cta: "Meet the team",
-  ctaHref: "https://wa.me/573183460278?text=Hi%20Verbo%2C%20I%20want%20to%20meet%20your%20team%21",
   team: [
     { name: "Juliana", role: "Founder & Director", photo: "/about/juliana.webp", tone: "var(--trail-yellow)" },
     { name: "Tatiana", role: "Senior Designer", photo: "/about/tatiana.webp", tone: "var(--foreground)" },
@@ -130,7 +129,6 @@ export const close = {
   cta: "Let's talk",
   email: "juliana@verbobrands.com",
   emailHref: "mailto:juliana@verbobrands.com",
-  whatsappHref: "https://wa.me/573183460278?text=Hi%20Verbo%2C%20I%27d%20like%20to%20talk%20about%20my%20brand.",
   whatsappLabel: "Chat with Verbo on WhatsApp",
   phone: "+57 318 346 0278",
   studio: "Verbo Brands",
@@ -303,6 +301,8 @@ export type Ui = {
     accept: string;
     current: (granted: boolean) => string;
   };
+  /** Opening of every WhatsApp message (`page`: the service or project the visitor is on), then the reason. */
+  whatsapp: { from: (page?: string) => string; talk: string; team: string };
   error: { label: string; title: string; fallback: string; retry: string };
 };
 
@@ -351,6 +351,11 @@ export const ui: Ui = {
     reject: "Reject",
     accept: "Accept",
     current: (granted) => `Current choice: ${granted ? "accepted" : "rejected"}.`,
+  },
+  whatsapp: {
+    from: (page) => `Hi Verbo, I'm writing from your website${page ? ` (${page})` : ""}.`,
+    talk: "I'd like to talk about my brand.",
+    team: "I want to meet your team!",
   },
   error: {
     label: "Error",

@@ -46,3 +46,14 @@ export function updateGaConsent(choice: ConsentChoice) {
     ad_personalization: "denied",
   });
 }
+
+// GA4 event for a click on any WhatsApp link. It counts clicks, not messages sent, and only for visitors who accepted.
+export function trackWhatsappClick() {
+  if (readConsent() !== "granted") {
+    return;
+  }
+  window.gtag?.("event", "whatsapp_click", {
+    page_location: window.location.href,
+    page_title: document.title,
+  });
+}

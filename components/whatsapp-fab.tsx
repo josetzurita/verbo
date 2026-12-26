@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { gsap, registerGsap, useGSAP } from "./gsap";
 import { useContent } from "./locale-provider";
+import { useWhatsappHref } from "./whatsapp";
 
 // The colored square is the same WhatsApp square the footer strip and the desktop cursor use.
 // On home it waits until the hero has been scrolled past, and it steps aside while the footer is on screen,
@@ -12,6 +13,7 @@ import { useContent } from "./locale-provider";
 export function WhatsappFab() {
   const pathname = usePathname();
   const { close } = useContent();
+  const whatsappHref = useWhatsappHref();
   const ref = useRef<HTMLAnchorElement>(null);
   const [overHero, setOverHero] = useState(false);
   const [overFooter, setOverFooter] = useState(false);
@@ -94,7 +96,7 @@ export function WhatsappFab() {
   return (
     <a
       ref={ref}
-      href={close.whatsappHref}
+      href={whatsappHref}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={close.whatsappLabel}

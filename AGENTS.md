@@ -92,6 +92,7 @@ Stack: Next.js 15 App Router, React 19, Tailwind v4, GSAP + ScrollTrigger (+ Cus
 | Logo and mark paths | `lib/brand-paths.ts` |
 | Nav, menu dialog, paper surface flip, hide on scroll | `components/home-nav.tsx`, `components/nav-mark.tsx`. Menu copy is `menu` in `lib/home-content.ts`. Its section links target `#belief`, `#work`, `#services` (a marker the Work stage places at the first service card), `#about` and `#contact` (a marker before the footer). Arriving on `/#section` overrides the saved home scroll. |
 | Crosshair cursor and image trail | `components/coordinate-cursor.tsx`, `components/cursor-trail.ts`, `components/underline-link.tsx` |
+| WhatsApp links (message names the page, clicks counted in GA4 as `whatsapp_click`) | `components/whatsapp.tsx`, `lib/whatsapp.ts`; copy in `ui.whatsapp`. Always use `useWhatsappHref()`, never a raw link. |
 | Lenis setup and GSAP sync | `components/smooth-scroll-provider.tsx`, `smooth-scroll-options.ts` (`lerp 0.25`), `smooth-scroll-sync.ts` |
 | Scroll API (`scrollTo`, `duration`, `immediate`) | `components/use-smooth-scroll.ts` |
 | Home scroll restore and "back to hero" reset | `components/home-scroll.ts`, used inside `work-stage.tsx` |

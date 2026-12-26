@@ -14,6 +14,7 @@ import { ResponsiveImage } from "./responsive-image";
 import { TransitionLink } from "./transition-link";
 import { useRouteTransition } from "./use-route-transition";
 import { useSmoothScroll } from "./use-smooth-scroll";
+import { useWhatsappHref } from "./whatsapp";
 import { anchorTop, isHomeHeroHref, requestHomeHero } from "./home-scroll";
 
 const linkClass =
@@ -85,6 +86,7 @@ function NavLoopLabel({ children, padClassName = "px-[0.08em] py-[0.28em]" }: { 
 
 export function HomeNav({ cases }: { cases: readonly WorkCase[] }) {
   const { close, discoveryLabel, menu, ui } = useContent();
+  const whatsappHref = useWhatsappHref();
   const localePath = useLocalePath();
   const headerRef = useRef<HTMLElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -645,7 +647,7 @@ export function HomeNav({ cases }: { cases: readonly WorkCase[] }) {
                   {close.email}
                 </a>
                 <a
-                  href={close.whatsappHref}
+                  href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={close.whatsappLabel}
