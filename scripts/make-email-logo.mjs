@@ -116,9 +116,9 @@ const K = WIDTH / (bounds.right - bounds.left);
 const HEIGHT = Math.ceil((bounds.bottom - bounds.top) * K);
 const BROWN = "#39170d";
 
-function frame(s) {
+function frame(s, { background, extend }) {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${WIDTH}" height="${HEIGHT}">
-  <rect width="${WIDTH}" height="${HEIGHT}" fill="white"/>
+  <rect width="${WIDTH}" height="${HEIGHT}" fill="${background}"/>
   <g transform="scale(${K}) translate(${-bounds.left} ${-bounds.top})" fill="${BROWN}">
     <g transform="translate(${s.group.x} 0)">
       <g transform="translate(${ringX} ${ringY}) rotate(${s.ring.rotate}) scale(${s.ring.scaleX} 1) translate(${-ringX} ${-ringY})">
@@ -134,7 +134,8 @@ function frame(s) {
     </g>
   </g>
 </svg>`;
-  return sharp(Buffer.from(svg)).png().toBuffer();
+  const image = sharp(Buffer.from(svg));
+  return (extend ? image.extend({ ...extend, background }) : image).png().toBuffer();
 }
 
 // The open wordmark comes first, because some Outlook versions only show the first frame.
@@ -151,9 +152,22 @@ const sequence = [
 ];
 
 mkdirSync(join(root, "public/email"), { recursive: true });
-const frames = await Promise.all(sequence.map(([s]) => frame(s)));
-const info = await sharp(frames, { join: { animated: true } })
-  .gif({ delay: sequence.map(([, ms]) => ms), loop: 0, colours: 32, dither: 0, effort: 10 })
-  .toFile(join(root, "public/email/verbo.gif"));
 
-console.log(`verbo.gif ${info.width}x${HEIGHT}, ${frames.length} frames, ${Math.round(info.size / 1024)} KB`);
+// verbo.gif stays online for signatures already in use. verbo-cream.gif spans the whole 420px card, with its
+// padding built in, so it reads as a band when an email app darkens the rest of the signature.
+const variants = [
+  { file: "verbo.gif", background: "white" },
+  {
+    file: "verbo-cream.gif",
+    background: "#faf5ee",
+    extend: { top: 48, bottom: 32, left: 48, right: 840 - WIDTH - 48 },
+  },
+];
+
+for (const { file, ...options } of variants) {
+  const frames = await Promise.all(sequence.map(([s]) => frame(s, options)));
+  const info = await sharp(frames, { join: { animated: true } })
+    .gif({ delay: sequence.map(([, ms]) => ms), loop: 0, colours: 32, dither: 0, effort: 10 })
+    .toFile(join(root, "public/email", file));
+  console.log(`${file} ${info.width}px wide, ${frames.length} frames, ${Math.round(info.size / 1024)} KB`);
+}
